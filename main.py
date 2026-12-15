@@ -12,7 +12,7 @@ load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
 dp = Dispatcher()
 
-IMAGE = "https://img.magnific.com/free-photo/cheerful-woman-t-shirt-showing-thumb-up-smiling-approve-like-girl-with-short-hair-natural-look-praise-good-work-standing-white-wall_176420-34361.jpg"
+IMAGE = "://img.magnific.com/fhttpsree-photo/cheerful-woman-t-shirt-showing-thumb-up-smiling-approve-like-girl-with-short-hair-natural-look-praise-good-work-standing-white-wall_176420-34361.jpg"
 
 
 
@@ -38,6 +38,25 @@ async def get_text(message: Message):
 @dp.message(F.photo)
 async def get_photo(message: Message):
     await message.answer_photo(IMAGE,caption="Ha rasa yaxshi")
+
+
+@dp.message(Command("about"))
+async def about(message: Message):
+    await message.answer("Men haqimda qisqacha ma'lumot")
+
+
+@dp.message(Command("start"))
+async def start(message: Message):
+    await message.answer("Va alaykum assalom!")
+
+
+from datetime import datetime
+
+@dp.message(Command("time"))
+async def time(message: Message):
+    await message.answer(str(datetime.now()))
+
+
 
 async def main():
     bot = Bot(token=TOKEN)
