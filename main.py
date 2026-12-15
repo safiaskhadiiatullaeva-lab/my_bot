@@ -57,6 +57,10 @@ async def time(message: Message):
     await message.answer(str(datetime.now()))
 
 
+@dp.message(F.text)
+async def kalk(message: Message):
+    await message.answer(str(eval(message.text)))
+
 
 async def main():
     bot = Bot(token=TOKEN)
